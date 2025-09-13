@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кулинарная книга - Главная</title>
+    <!-- UIkit CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <nav class="uk-navbar-container uk-navbar-transparent" uk-navbar>
+            <div class="uk-navbar-left">
+                <a class="uk-navbar-item uk-logo" href="#">🍳 Кулинарная книга</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="uk-section">
+        <div class="uk-container">
+            <!-- Фильтры и сортировка -->
+            <div class="uk-margin-bottom">
+                <div class="uk-grid-match" uk-grid>
+                    <form methog= "get">
+                        <div class="uk-width-1-3@s">
+                            <input class="uk-search-input" type="text" name="search" value="{{recipe_search}}" placeholder="Поиск рецептов...">
+                        </div>
+                        <div class="uk-width-1-3@s">
+                            <select class="uk-select uk-form-width-small" name="duration">
+                                <option value="">Время</option>
+                                <option value="30_min_or_less" {% if duration_filter == '30_min_or_less' %} selecteed {% endif %}>До 30 мин</option>
+                                <option value="30-60_min" {% if recipe_filter == '30-60_min' %} selecteed {% endif %}>30-60 мин</option>
+                                <option value="more_than_60_min" {% if recipe_filter == 'more_than_60_min' %} selecteed {% endif %}>Более 60 мин</option>
+                            </select>
+                        </div>
+                        <div class="uk-width-1-3@s">
+                            <button class="uk-button uk-button-primary" type="submit">Применить</button>
+                            {% if recipe_search or duration_filter %}
+                                <a href="{% url 'advanced' %}" class="uk_button uk-button-default">Сброс</a>
+                            {% endif %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Сетка карточек рецептов -->
+            <div class="uk-grid-match uk-child-width-1-2@s uk-child-width-1-3@m uk-child-width-1-4@l" uk-grid
+                 uk-height-match="uk-card-body">
+
+                <!-- Карточка рецепта 1 -->
+                {% for recipe in recipes %}
+                <div>
+                    <div class="uk-card uk-card-default uk-card-body">
+                        <div class="uk-card-badge uk-label">{{ recipe.type }}, {{ recipe.difficulty }}</div>
+                        <h3 class="uk-card-title">{{ recipe.name }}</h3>
+                        <p>Время готовки: {{ recipe.time }} мин.</p>
+                        <p>Ингредиенты: {{ recipe.ingredients }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="uk-section uk-section-secondary uk-light">
+        <div class="uk-container">
+            <div class="uk-grid-large" uk-grid>
+                <div class="uk-width-1-2@m">
+                    <h4>🍳 Кулинарная книга</h4>
+                    <p>Лучшие рецепты со всего мира в одном месте. Готовьте с удовольствием!</p>
+                </div>
+
+                <div class="uk-width-1-2@m">
+                    <h4>Контакты</h4>
+                    <ul class="uk-list">
+                        <li><span uk-icon="mail"></span> info@cookbook.ru</li>
+                        <li><span uk-icon="receiver"></span> +7 (999) 123-45-67</li>
+                        <li><span uk-icon="location"></span> Москва, ул. Кулинарная, 15</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- UIkit JS -->
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>
